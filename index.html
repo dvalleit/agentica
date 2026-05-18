@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentica — Zero to Hero</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+  <style>
+    :root {
+      --primary: #6c63ff;
+      --primary-dark: #4a42cc;
+      --secondary: #ff6584;
+      --accent: #43b89c;
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #21262d;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --code-bg: #0d1117;
+      --badge-zero: #ff6584;
+      --badge-beginner: #f59e0b;
+      --badge-intermediate: #43b89c;
+      --badge-advanced: #6c63ff;
+      --badge-hero: #e11d48;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ─── TOP BAR ─── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 58px;
+    }
+    .topbar-logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .topbar-logo span { color: var(--text); }
+    .topbar-nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .topbar-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color .2s;
+    }
+    .topbar-nav a:hover { color: var(--text); }
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      font-size: 0.8rem;
+    }
+    .lang-toggle button {
+      padding: 4px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+    .lang-toggle button.active {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(108,99,255,0.25) 0%, transparent 60%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.4);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.7rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ─── STATS STRIP ─── */
+    .stats-strip {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+    .wide { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4rem 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* ─── SECTION HEADER ─── */
+    .section-header { margin-bottom: 2.5rem; }
+    .section-header h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .section-header p { color: var(--text-muted); font-size: 0.97rem; }
+
+    /* ─── STAGE BADGE ─── */
+    .stage-badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 0.6rem;
+    }
+    .badge-zero    { background: rgba(255,101,132,.15); color: var(--badge-zero); border: 1px solid rgba(255,101,132,.3); }
+    .badge-beginner    { background: rgba(245,158,11,.15); color: var(--badge-beginner); border: 1px solid rgba(245,158,11,.3); }
+    .badge-intermediate{ background: rgba(67,184,156,.15); color: var(--badge-intermediate); border: 1px solid rgba(67,184,156,.3); }
+    .badge-advanced    { background: rgba(108,99,255,.15); color: var(--badge-advanced); border: 1px solid rgba(108,99,255,.3); }
+    .badge-hero        { background: rgba(225,29,72,.15); color: var(--badge-hero); border: 1px solid rgba(225,29,72,.3); }
+
+    /* ─── STEPS / LESSON CARDS ─── */
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+      transition: border-color .2s;
+    }
+    .lesson-card:hover { border-color: var(--primary); }
+    .lesson-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .lesson-card p  { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem; }
+
+    /* ─── CODE BLOCKS ─── */
+    pre {
+      background: var(--code-bg) !important;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      position: relative;
+    }
+    pre code.hljs { background: transparent !important; padding: 0 !important; }
+    .copy-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--primary); }
+    .copy-btn.copied { color: var(--accent); border-color: var(--accent); }
+
+    /* ─── FEATURE GRID ─── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.3rem 1.4rem;
+    }
+    .feature-card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .feature-card h4 { font-size: 0.97rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .feature-card p  { font-size: 0.83rem; color: var(--text-muted); }
+
+    /* ─── ROADMAP ─── */
+    .roadmap {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+    .roadmap::before {
+      content: '';
+      position: absolute;
+      left: 0.9rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+    .roadmap-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .roadmap-dot {
+      position: absolute;
+      left: -1.75rem;
+      top: 0.4rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--bg);
+    }
+    .roadmap-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .roadmap-item p  { font-size: 0.87rem; color: var(--text-muted); }
+
+    /* ─── TABLE ─── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--surface2); font-weight: 700; }
+    tr:hover td { background: rgba(108,99,255,0.04); }
+
+    /* ─── CALLOUT ─── */
+    .callout {
+      border-left: 3px solid var(--primary);
+      background: rgba(108,99,255,0.08);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.3rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .callout.warn { border-color: var(--badge-beginner); background: rgba(245,158,11,.08); }
+    .callout.success { border-color: var(--accent); background: rgba(67,184,156,.08); }
+
+    /* ─── TABS ─── */
+    .tabs { display: flex; gap: 0.3rem; margin-bottom: -1px; }
+    .tab-btn {
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .tab-panel { border: 1px solid var(--border); border-radius: 0 8px 8px 8px; background: var(--surface); }
+    .tab-panel pre { border: none; border-radius: 0 8px 8px 8px; margin: 0; }
+    .tab-panel[hidden] { display: none; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .topbar-nav { display: none; }
+      .hero { padding: 4rem 1rem 3rem; }
+    }
+
+    /* ─── HIDDEN TRANSLATIONS ─── */
+    [data-lang="es"] { display: none; }
+    body.es [data-lang="en"] { display: none; }
+    body.es [data-lang="es"] { display: revert; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════ TOP BAR ════════════════════ -->
+<header class="topbar">
+  <a href="#" class="topbar-logo">agentica<span>.dev</span></a>
+  <nav class="topbar-nav">
+    <a href="#what-is">
+      <span data-lang="en">What is it?</span>
+      <span data-lang="es">¿Qué es?</span>
+    </a>
+    <a href="#install">
+      <span data-lang="en">Install</span>
+      <span data-lang="es">Instalar</span>
+    </a>
+    <a href="#quickstart">
+      <span data-lang="en">Quick Start</span>
+      <span data-lang="es">Inicio Rápido</span>
+    </a>
+    <a href="#features">
+      <span data-lang="en">Features</span>
+      <span data-lang="es">Funciones</span>
+    </a>
+    <a href="#roadmap">
+      <span data-lang="en">Roadmap</span>
+      <span data-lang="es">Ruta</span>
+    </a>
+    <a href="https://github.com/shibing624/agentica" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="lang-toggle">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-es"               onclick="setLang('es')">ES</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<div class="hero">
+  <div class="hero-badge">
+    <span data-lang="en">Zero to Hero Guide • v1.4.5</span>
+    <span data-lang="es">Guía de Cero a Héroe • v1.4.5</span>
+  </div>
+  <h1>
+    <span data-lang="en">Build Real AI Agents<br/>with <span class="gradient">Agentica</span></span>
+    <span data-lang="es">Construye Agentes de IA Reales<br/>con <span class="gradient">Agentica</span></span>
+  </h1>
+  <p>
+    <span data-lang="en">The async-first Python SDK for agents that actually work — tool calling, long-running loops, multi-agent orchestration, persistent memory, and self-evolution. From zero knowledge to production-grade agents.</span>
+    <span data-lang="es">El SDK Python async-first para agentes que realmente funcionan — llamadas a herramientas, bucles de larga duración, orquestación multi-agente, memoria persistente y auto-evolución. Desde cero hasta agentes en producción.</span>
+  </p>
+  <div class="hero-btns">
+    <a href="#quickstart" class="btn btn-primary">
+      <span data-lang="en">🚀 Start Learning</span>
+      <span data-lang="es">🚀 Comenzar a Aprender</span>
+    </a>
+    <a href="https://github.com/shibing624/agentica" class="btn btn-outline" target="_blank" rel="noopener">⭐ GitHub</a>
+    <a href="https://pypi.org/project/agentica/" class="btn btn-outline" target="_blank" rel="noopener">📦 PyPI</a>
+  </div>
+</div>
+
+<!-- ════════════════════ STATS ════════════════════ -->
+<div class="stats-strip">
+  <div class="stat"><div class="stat-num">20+</div><div class="stat-label" data-lang="en">Supported Models</div><div class="stat-label" data-lang="es">Modelos Soportados</div></div>
+  <div class="stat"><div class="stat-num">40+</div><div class="stat-label" data-lang="en">Built-in Tools</div><div class="stat-label" data-lang="es">Herramientas Integradas</div></div>
+  <div class="stat"><div class="stat-num">Apache</div><div class="stat-label" data-lang="en">2.0 License</div><div class="stat-label" data-lang="es">Licencia 2.0</div></div>
+  <div class="stat"><div class="stat-num">Async</div><div class="stat-label" data-lang="en">First Design</div><div class="stat-label" data-lang="es">Diseño Primero</div></div>
+</div>
+
+<!-- ════════════════════ WHAT IS AGENTICA ════════════════════ -->
+<section id="what-is">
+  <div class="container">
+    <div class="stage-badge badge-zero">
+      <span data-lang="en">Stage 0 — Foundation</span>
+      <span data-lang="es">Etapa 0 — Fundamentos</span>
+    </div>
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">What is Agentica?</span>
+        <span data-lang="es">¿Qué es Agentica?</span>
+      </h2>
+      <p>
+        <span data-lang="en">Before writing code, let's understand what you're building.</span>
+        <span data-lang="es">Antes de escribir código, entendamos qué estás construyendo.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🤖 What is an AI Agent?</span>
+        <span data-lang="es">🤖 ¿Qué es un Agente de IA?</span>
+      </h3>
+      <p>
+        <span data-lang="en">An AI Agent is not a chatbot. It's a system that perceives its environment, makes decisions, calls tools, and loops until a task is complete — without you clicking "send" every step. Think of it as an autonomous worker that can search the web, run code, read files, and orchestrate other agents.</span>
+        <span data-lang="es">Un Agente de IA no es un chatbot. Es un sistema que percibe su entorno, toma decisiones, llama herramientas y repite hasta completar una tarea — sin que tú hagas clic en "enviar" en cada paso. Piénsalo como un trabajador autónomo que puede buscar en la web, ejecutar código, leer archivos y orquestar otros agentes.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🧠 Agentica vs. plain LLM APIs</span>
+        <span data-lang="es">🧠 Agentica vs. APIs de LLM simples</span>
+      </h3>
+      <p>
+        <span data-lang="en">A plain LLM call gives you one response. Agentica gives you a full runtime harness:</span>
+        <span data-lang="es">Una llamada de LLM simple te da una respuesta. Agentica te da un entorno de ejecución completo:</span>
+      </p>
+      <table>
+        <thead><tr>
+          <th data-lang="en">Plain LLM Call</th><th data-lang="en">Agentica Agent</th>
+          <th data-lang="es">Llamada LLM Simple</th><th data-lang="es">Agente Agentica</th>
+        </tr></thead>
+        <tbody>
+          <tr><td data-lang="en">One response</td><td data-lang="en">Runs until task done</td><td data-lang="es">Una respuesta</td><td data-lang="es">Ejecuta hasta completar</td></tr>
+          <tr><td data-lang="en">No tool calling</td><td data-lang="en">40+ built-in tools</td><td data-lang="es">Sin herramientas</td><td data-lang="es">40+ herramientas integradas</td></tr>
+          <tr><td data-lang="en">No memory</td><td data-lang="en">Cross-session memory</td><td data-lang="es">Sin memoria</td><td data-lang="es">Memoria entre sesiones</td></tr>
+          <tr><td data-lang="en">Single model</td><td data-lang="en">Multi-agent orchestration</td><td data-lang="es">Modelo único</td><td data-lang="es">Orquestación multi-agente</td></tr>
+          <tr><td data-lang="en">No learning</td><td data-lang="en">Self-evolving skills</td><td data-lang="es">Sin aprendizaje</td><td data-lang="es">Habilidades auto-evolutivas</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🏗️ Architecture Overview</span>
+        <span data-lang="es">🏗️ Resumen de Arquitectura</span>
+      </h3>
+      <p>
+        <span data-lang="en">Agentica is organized in layers. From bottom to top:</span>
+        <span data-lang="es">Agentica está organizada en capas. De abajo hacia arriba:</span>
+      </p>
+      <div class="roadmap" style="margin-top:1.2rem;">
+        <div class="roadmap-item">
+          <div class="roadmap-dot" style="background:var(--badge-zero)"></div>
+          <h4 data-lang="en">Models — The Brain</h4>
+          <h4 data-lang="es">Modelos — El Cerebro</h4>
+          <p data-lang="en">OpenAI, DeepSeek, Claude, ZhipuAI, Qwen, Moonshot, Ollama, LiteLLM (20+ providers)</p>
+          <p data-lang="es">OpenAI, DeepSeek, Claude, ZhipuAI, Qwen, Moonshot, Ollama, LiteLLM (20+ proveedores)</p>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot" style="background:var(--badge-beginner)"></div>
+          <h4 data-lang="en">Runner — The Engine</h4>
+          <h4 data-lang="es">Runner — El Motor</h4>
+          <p data-lang="en">Agentic loop: LLM ↔ tool calls. Infinite-loop detection, cost budgeting, compression, retries.</p>
+          <p data-lang="es">Bucle agéntico: LLM ↔ llamadas a herramientas. Detección de bucles infinitos, presupuesto de costos, compresión, reintentos.</p>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot" style="background:var(--badge-intermediate)"></div>
+          <h4 data-lang="en">Agent — The Worker</h4>
+          <h4 data-lang="es">Agent — El Trabajador</h4>
+          <p data-lang="en">Combines model + runner + tools + memory + guardrails. The primary unit you'll work with.</p>
+          <p data-lang="es">Combina modelo + runner + herramientas + memoria + guardrails. La unidad principal con la que trabajarás.</p>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot" style="background:var(--badge-advanced)"></div>
+          <h4 data-lang="en">Orchestration — The Team</h4>
+          <h4 data-lang="es">Orquestación — El Equipo</h4>
+          <p data-lang="en">Agent.as_tool(), Swarm, Workflow — coordinate multiple specialized agents.</p>
+          <p data-lang="es">Agent.as_tool(), Swarm, Workflow — coordina múltiples agentes especializados.</p>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot" style="background:var(--badge-hero)"></div>
+          <h4 data-lang="en">Self-Evolution — The Growth</h4>
+          <h4 data-lang="es">Auto-Evolución — El Crecimiento</h4>
+          <p data-lang="en">Skills, experience cards, Actor-Critic — agents that improve over time.</p>
+          <p data-lang="es">Habilidades, tarjetas de experiencia, Actor-Critic — agentes que mejoran con el tiempo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ INSTALL ════════════════════ -->
+<section id="install">
+  <div class="container">
+    <div class="stage-badge badge-beginner">
+      <span data-lang="en">Stage 1 — Setup</span>
+      <span data-lang="es">Etapa 1 — Configuración</span>
+    </div>
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Installation &amp; Setup</span>
+        <span data-lang="es">Instalación y Configuración</span>
+      </h2>
+      <p>
+        <span data-lang="en">Get Agentica running in under 2 minutes.</span>
+        <span data-lang="es">Pon Agentica en funcionamiento en menos de 2 minutos.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">Prerequisites</span>
+        <span data-lang="es">Prerrequisitos</span>
+      </h3>
+      <ul style="color:var(--text-muted);padding-left:1.2rem;font-size:.92rem;margin-bottom:.8rem;">
+        <li data-lang="en">Python 3.10 or higher</li>
+        <li data-lang="en">An API key from one of the supported providers</li>
+        <li data-lang="es">Python 3.10 o superior</li>
+        <li data-lang="es">Una clave de API de uno de los proveedores soportados</li>
+      </ul>
+      <div class="tabs" id="tabs-install">
+        <button class="tab-btn active" onclick="switchTab('install','pip')">pip</button>
+        <button class="tab-btn"        onclick="switchTab('install','uv')">uv</button>
+        <button class="tab-btn"        onclick="switchTab('install','extras')">
+          <span data-lang="en">With extras</span>
+          <span data-lang="es">Con extras</span>
+        </button>
+      </div>
+      <div class="tab-panel" id="tab-install-pip">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash"># Install core package
+pip install -U agentica</code></pre>
+      </div>
+      <div class="tab-panel" id="tab-install-uv" hidden>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash"># Using uv (faster)
+uv add agentica</code></pre>
+      </div>
+      <div class="tab-panel" id="tab-install-extras" hidden>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash"># Web gateway + UI
+pip install -U "agentica[gateway]"
+
+# Telegram integration
+pip install -U "agentica[telegram]"
+
+# Anthropic Claude
+pip install anthropic
+
+# Ollama (local models)
+pip install ollama</code></pre>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">⚙️ API Keys</span>
+        <span data-lang="es">⚙️ Claves de API</span>
+      </h3>
+      <p>
+        <span data-lang="en">Set your provider key as an environment variable:</span>
+        <span data-lang="es">Configura tu clave de proveedor como variable de entorno:</span>
+      </p>
+      <div class="tabs" id="tabs-keys">
+        <button class="tab-btn active" onclick="switchTab('keys','openai')">OpenAI</button>
+        <button class="tab-btn"        onclick="switchTab('keys','deepseek')">DeepSeek</button>
+        <button class="tab-btn"        onclick="switchTab('keys','zhipu')">ZhipuAI</button>
+        <button class="tab-btn"        onclick="switchTab('keys','claude')">Claude</button>
+        <button class="tab-btn"        onclick="switchTab('keys','ollama')">Ollama</button>
+      </div>
+      <div class="tab-panel" id="tab-keys-openai">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash">export OPENAI_API_KEY="sk-..."
+export OPENAI_BASE_URL="https://api.openai.com/v1"  # optional</code></pre>
+      </div>
+      <div class="tab-panel" id="tab-keys-deepseek" hidden>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash">export DEEPSEEK_API_KEY="your-api-key"</code></pre>
+      </div>
+      <div class="tab-panel" id="tab-keys-zhipu" hidden>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash"># ZhipuAI — glm-4.7-flash has a free tier!
+export ZHIPUAI_API_KEY="your-api-key"</code></pre>
+      </div>
+      <div class="tab-panel" id="tab-keys-claude" hidden>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash">export ANTHROPIC_API_KEY="your-api-key"</code></pre>
+      </div>
+      <div class="tab-panel" id="tab-keys-ollama" hidden>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash"># No key needed — Ollama runs locally
+ollama pull llama3.2</code></pre>
+      </div>
+      <div class="callout" style="margin-top:1rem;">
+        <strong data-lang="en">💡 Tip:</strong>
+        <strong data-lang="es">💡 Consejo:</strong>
+        <span data-lang="en"> ZhipuAI's <code>glm-4.7-flash</code> model has a generous free tier — perfect for learning without spending money.</span>
+        <span data-lang="es"> El modelo <code>glm-4.7-flash</code> de ZhipuAI tiene un generoso nivel gratuito — perfecto para aprender sin gastar dinero.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ QUICK START ════════════════════ -->
+<section id="quickstart">
+  <div class="container">
+    <div class="stage-badge badge-beginner">
+      <span data-lang="en">Stage 2 — First Agent</span>
+      <span data-lang="es">Etapa 2 — Primer Agente</span>
+    </div>
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Your First Agent</span>
+        <span data-lang="es">Tu Primer Agente</span>
+      </h2>
+      <p>
+        <span data-lang="en">From Hello World to a multi-turn conversation in minutes.</span>
+        <span data-lang="es">De Hola Mundo a una conversación de múltiples turnos en minutos.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">👋 Hello World — Synchronous</span>
+        <span data-lang="es">👋 Hola Mundo — Síncrono</span>
+      </h3>
+      <p>
+        <span data-lang="en">The simplest possible agent. <code>run_sync()</code> runs the full agentic loop internally — no asyncio needed.</span>
+        <span data-lang="es">El agente más simple posible. <code>run_sync()</code> ejecuta el bucle agéntico completo internamente — no se necesita asyncio.</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, OpenAIChat
+
+agent = Agent(model=OpenAIChat(id="gpt-4o-mini"))
+result = agent.run_sync("Describe the Eiffel Tower in one sentence")
+print(result.content)</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">⚡ Hello World — Async (native)</span>
+        <span data-lang="es">⚡ Hola Mundo — Async (nativo)</span>
+      </h3>
+      <p>
+        <span data-lang="en">Use async when you're inside an asyncio loop or want to run multiple agents concurrently with <code>asyncio.gather()</code>.</span>
+        <span data-lang="es">Usa async cuando estés dentro de un bucle asyncio o cuando quieras ejecutar múltiples agentes concurrentemente con <code>asyncio.gather()</code>.</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">import asyncio
+from agentica import Agent, OpenAIChat
+
+async def main():
+    agent = Agent(model=OpenAIChat(id="gpt-4o-mini"))
+    result = await agent.run("Describe the Eiffel Tower in one sentence")
+    print(result.content)
+
+asyncio.run(main())</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">💬 Multi-turn Conversation</span>
+        <span data-lang="es">💬 Conversación de Múltiples Turnos</span>
+      </h3>
+      <p>
+        <span data-lang="en">Enable history so the agent remembers previous exchanges:</span>
+        <span data-lang="es">Habilita el historial para que el agente recuerde intercambios anteriores:</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, OpenAIChat
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o-mini"),
+    add_history_to_context=True,   # inject previous turns into context
+    num_history_turns=5,           # how many turns to keep
+)
+
+agent.run_sync("My name is Alice. I am a data scientist.")
+agent.run_sync("What is my name?")   # the model remembers!
+agent.run_sync("What do I do for work?")</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🌊 Streaming Output</span>
+        <span data-lang="es">🌊 Salida en Streaming</span>
+      </h3>
+      <p>
+        <span data-lang="en">Stream tokens as they are generated — ideal for interactive apps:</span>
+        <span data-lang="es">Transmite tokens conforme se generan — ideal para aplicaciones interactivas:</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, OpenAIChat
+
+agent = Agent(model=OpenAIChat(id="gpt-4o-mini"))
+
+# Sync streaming
+for chunk in agent.run_stream_sync("Write a haiku about the ocean"):
+    print(chunk.content, end="", flush=True)</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">📦 Structured Output</span>
+        <span data-lang="es">📦 Salida Estructurada</span>
+      </h3>
+      <p>
+        <span data-lang="en">Use Pydantic models to guarantee the agent returns a specific schema:</span>
+        <span data-lang="es">Usa modelos Pydantic para garantizar que el agente devuelva un esquema específico:</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from pydantic import BaseModel
+from agentica import Agent, OpenAIChat
+
+class MovieReview(BaseModel):
+    title: str
+    rating: float  # 0.0 to 10.0
+    summary: str
+    recommended: bool
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o-mini"),
+    response_model=MovieReview,
+)
+
+review = agent.run_sync("Review the movie Inception")
+print(review.content.title)       # "Inception"
+print(review.content.rating)      # 9.2
+print(review.content.recommended) # True</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ TOOLS ════════════════════ -->
+<section id="tools">
+  <div class="container">
+    <div class="stage-badge badge-intermediate">
+      <span data-lang="en">Stage 3 — Tools</span>
+      <span data-lang="es">Etapa 3 — Herramientas</span>
+    </div>
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Tools &amp; Capabilities</span>
+        <span data-lang="es">Herramientas y Capacidades</span>
+      </h2>
+      <p>
+        <span data-lang="en">Tools are what transform a conversational model into an agent that can actually do things.</span>
+        <span data-lang="es">Las herramientas son lo que transforma un modelo conversacional en un agente que puede hacer cosas realmente.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🛠️ Built-in Tools</span>
+        <span data-lang="es">🛠️ Herramientas Integradas</span>
+      </h3>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import (
+    Agent, OpenAIChat,
+    BuiltinWebSearchTool,    # DuckDuckGo / Bing web search
+    BuiltinFileTool,         # read, write, list files
+    BuiltinExecuteTool,      # run Python/bash code safely
+    BuiltinFetchUrlTool,     # fetch and parse web pages
+    BuiltinTodoTool,         # task list management
+)
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o-mini"),
+    tools=[
+        BuiltinWebSearchTool(),
+        BuiltinFileTool(work_dir="./workspace"),
+        BuiltinExecuteTool(work_dir="./workspace"),
+    ],
+)
+
+# The agent will search the web, then write a file — autonomously!
+agent.run_sync("Search Python 3.13 new features and write a summary to features.md")</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🔧 Custom Tools — Simple Decorator</span>
+        <span data-lang="es">🔧 Herramientas Personalizadas — Decorador Simple</span>
+      </h3>
+      <p>
+        <span data-lang="en">Define any Python function as a tool with the <code>@tool</code> decorator. Docstrings become the LLM's instruction:</span>
+        <span data-lang="es">Define cualquier función Python como herramienta con el decorador <code>@tool</code>. Los docstrings se convierten en la instrucción del LLM:</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, OpenAIChat, tool
+
+@tool
+def get_weather(city: str) -> str:
+    """Get current weather for a city. Returns temperature and conditions."""
+    # Replace with a real weather API call
+    return f"The weather in {city} is 22°C and sunny."
+
+@tool
+def calculate_tip(bill_amount: float, tip_percent: float = 15.0) -> str:
+    """Calculate a restaurant tip given the bill amount and tip percentage."""
+    tip = bill_amount * (tip_percent / 100)
+    total = bill_amount + tip
+    return f"Tip: ${tip:.2f} | Total: ${total:.2f}"
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o-mini"),
+    tools=[get_weather, calculate_tip],
+)
+
+agent.run_sync("What's the weather in Tokyo? Also, my dinner was $45, what's a 20% tip?")</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">⚡ Async Tools &amp; Parallel Execution</span>
+        <span data-lang="es">⚡ Herramientas Async y Ejecución Paralela</span>
+      </h3>
+      <p>
+        <span data-lang="en">Tools can be async — Agentica calls multiple tools in parallel using <code>asyncio.gather()</code> automatically:</span>
+        <span data-lang="es">Las herramientas pueden ser async — Agentica llama múltiples herramientas en paralelo usando <code>asyncio.gather()</code> automáticamente:</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">import asyncio
+import httpx
+from agentica import Agent, OpenAIChat, tool
+
+@tool
+async def fetch_price(ticker: str) -> str:
+    """Fetch the current stock price for a ticker symbol."""
+    async with httpx.AsyncClient() as client:
+        resp = await client.get(f"https://api.example.com/price/{ticker}")
+        return resp.json()["price"]
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o-mini"),
+    tools=[fetch_price],
+)
+
+# If the agent calls fetch_price("AAPL") and fetch_price("GOOG")
+# simultaneously, they run in parallel — zero extra config needed
+result = agent.run_sync("Compare the current prices of AAPL and GOOG")</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ MEMORY ════════════════════ -->
+<section id="memory">
+  <div class="container">
+    <div class="stage-badge badge-intermediate">
+      <span data-lang="en">Stage 4 — Memory</span>
+      <span data-lang="es">Etapa 4 — Memoria</span>
+    </div>
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Memory &amp; State</span>
+        <span data-lang="es">Memoria y Estado</span>
+      </h2>
+      <p>
+        <span data-lang="en">Give your agent a brain that persists across sessions.</span>
+        <span data-lang="es">Dale a tu agente un cerebro que persista entre sesiones.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🧩 Types of Memory in Agentica</span>
+        <span data-lang="es">🧩 Tipos de Memoria en Agentica</span>
+      </h3>
+      <table>
+        <thead><tr>
+          <th data-lang="en">Type</th><th data-lang="en">Scope</th><th data-lang="en">How</th>
+          <th data-lang="es">Tipo</th><th data-lang="es">Alcance</th><th data-lang="es">Cómo</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td data-lang="en">Session history</td><td data-lang="en">Current run</td><td data-lang="en"><code>add_history_to_context=True</code></td>
+            <td data-lang="es">Historial de sesión</td><td data-lang="es">Ejecución actual</td><td data-lang="es"><code>add_history_to_context=True</code></td>
+          </tr>
+          <tr>
+            <td data-lang="en">Working memory</td><td data-lang="en">Injected facts</td><td data-lang="en"><code>working_memory</code> param</td>
+            <td data-lang="es">Memoria de trabajo</td><td data-lang="es">Hechos inyectados</td><td data-lang="es">Parámetro <code>working_memory</code></td>
+          </tr>
+          <tr>
+            <td data-lang="en">Workspace memory</td><td data-lang="en">Cross-session</td><td data-lang="en"><code>Workspace</code> + relevance recall</td>
+            <td data-lang="es">Memoria de workspace</td><td data-lang="es">Entre sesiones</td><td data-lang="es"><code>Workspace</code> + recuperación por relevancia</td>
+          </tr>
+          <tr>
+            <td data-lang="en">Global AGENTS.md</td><td data-lang="en">All agents</td><td data-lang="en"><code>sync_to_global_agent_md=True</code></td>
+            <td data-lang="es">AGENTS.md global</td><td data-lang="es">Todos los agentes</td><td data-lang="es"><code>sync_to_global_agent_md=True</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">💾 Workspace — Cross-Session Memory</span>
+        <span data-lang="es">💾 Workspace — Memoria Entre Sesiones</span>
+      </h3>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, OpenAIChat, Workspace
+from agentica.agent.config import WorkspaceMemoryConfig
+
+# Session 1 — agent learns about the user
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o-mini"),
+    workspace=Workspace("./my_workspace", user_id="alice"),
+    enable_long_term_memory=True,         # REQUIRED — must opt in!
+    long_term_memory_config=WorkspaceMemoryConfig(
+        auto_archive=True,                # save conversation after each run
+        auto_extract_memory=True,         # LLM extracts facts automatically
+    ),
+    add_history_to_context=True,
+)
+agent.run_sync("I prefer Python and I hate verbose code.")
+agent.run_sync("My project uses FastAPI and PostgreSQL.")</code></pre>
+      <div class="callout warn">
+        <strong data-lang="en">⚠️ Common pitfall:</strong>
+        <strong data-lang="es">⚠️ Error común:</strong>
+        <span data-lang="en"> Always set <code>enable_long_term_memory=True</code>. Setting only <code>long_term_memory_config</code> without this flag silently disables all memory features.</span>
+        <span data-lang="es"> Siempre establece <code>enable_long_term_memory=True</code>. Establecer solo <code>long_term_memory_config</code> sin este flag deshabilita silenciosamente todas las funciones de memoria.</span>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🔍 Manual Memory Read &amp; Write</span>
+        <span data-lang="es">🔍 Lectura y Escritura Manual de Memoria</span>
+      </h3>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">import asyncio
+from agentica import Workspace
+
+async def demo():
+    workspace = Workspace("./my_workspace")
+    await workspace.initialize()
+
+    # Write a typed memory entry
+    await workspace.write_memory_entry(
+        title="Coding style preference",
+        content="User prefers concise, typed Python. No verbose comments.",
+        memory_type="feedback",           # user | feedback | project | reference
+        description="python coding style preference",
+        sync_to_global_agent_md=True,     # also write to ~/.agentica/AGENTS.md
+    )
+
+    # Relevance-based recall — returns top-5 most relevant
+    memories = await workspace.get_relevant_memories("how to write python code")
+    for m in memories:
+        print(m.title, m.content)
+
+asyncio.run(demo())</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">✂️ Token Optimization — History Config</span>
+        <span data-lang="es">✂️ Optimización de Tokens — Config de Historial</span>
+      </h3>
+      <p>
+        <span data-lang="en">Long sessions get expensive. Drop bulky tool results from history:</span>
+        <span data-lang="es">Las sesiones largas se vuelven costosas. Elimina resultados de herramientas voluminosos del historial:</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, OpenAIChat, HistoryConfig
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o-mini"),
+    add_history_to_context=True,
+    num_history_turns=10,
+    history_config=HistoryConfig(
+        # Drop search tool results from history (they are huge)
+        excluded_tools=["search_*", "web_search", "fetch_url"],
+        # Truncate AI replies to save tokens
+        assistant_max_chars=300,
+    ),
+)</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ MULTI-AGENT ════════════════════ -->
+<section id="multi-agent">
+  <div class="container">
+    <div class="stage-badge badge-intermediate">
+      <span data-lang="en">Stage 5 — Multi-Agent</span>
+      <span data-lang="es">Etapa 5 — Multi-Agente</span>
+    </div>
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Multi-Agent Patterns</span>
+        <span data-lang="es">Patrones Multi-Agente</span>
+      </h2>
+      <p>
+        <span data-lang="en">Build teams of specialized agents that collaborate to solve complex tasks.</span>
+        <span data-lang="es">Construye equipos de agentes especializados que colaboran para resolver tareas complejas.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🤝 Agent as Tool — Simple Composition</span>
+        <span data-lang="es">🤝 Agente como Herramienta — Composición Simple</span>
+      </h3>
+      <p>
+        <span data-lang="en">The simplest pattern: one coordinator delegates to specialists.</span>
+        <span data-lang="es">El patrón más simple: un coordinador delega a especialistas.</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, OpenAIChat, BuiltinWebSearchTool
+
+# Specialist 1: researcher
+researcher = Agent(
+    name="researcher",
+    model=OpenAIChat(id="gpt-4o-mini"),
+    tools=[BuiltinWebSearchTool()],
+    instructions="Search the web and summarize findings concisely.",
+)
+
+# Specialist 2: writer
+writer = Agent(
+    name="writer",
+    model=OpenAIChat(id="gpt-4o"),
+    instructions="Write polished, engaging content based on research notes.",
+)
+
+# Coordinator uses specialists as tools
+coordinator = Agent(
+    name="coordinator",
+    model=OpenAIChat(id="gpt-4o-mini"),
+    tools=[
+        researcher.as_tool(description="Research a topic and return a summary"),
+        writer.as_tool(description="Write an article given research notes"),
+    ],
+)
+
+coordinator.run_sync("Write a 500-word article about quantum computing breakthroughs in 2025")</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🌊 Swarm — Parallel &amp; Autonomous</span>
+        <span data-lang="es">🌊 Swarm — Paralelo y Autónomo</span>
+      </h3>
+      <p>
+        <span data-lang="en">Run multiple agents in parallel, each handling a slice of the work independently:</span>
+        <span data-lang="es">Ejecuta múltiples agentes en paralelo, cada uno manejando una parte del trabajo de forma independiente:</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">import asyncio
+from agentica import Agent, OpenAIChat
+from agentica.swarm import Swarm
+
+async def main():
+    agents = [
+        Agent(name=f"worker_{i}", model=OpenAIChat(id="gpt-4o-mini"))
+        for i in range(3)
+    ]
+
+    swarm = Swarm(agents=agents)
+    results = await swarm.run([
+        "Translate 'Hello World' to Spanish",
+        "Translate 'Hello World' to French",
+        "Translate 'Hello World' to Japanese",
+    ])
+    for r in results:
+        print(r.content)
+
+asyncio.run(main())</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🔄 Workflow — Deterministic Pipeline</span>
+        <span data-lang="es">🔄 Workflow — Pipeline Determinista</span>
+      </h3>
+      <p>
+        <span data-lang="en">When you need predictable, ordered steps (e.g., data pipeline, report generation):</span>
+        <span data-lang="es">Cuando necesitas pasos ordenados y predecibles (p. ej., pipeline de datos, generación de reportes):</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">import asyncio
+from agentica import Agent, OpenAIChat, BuiltinWebSearchTool
+from agentica.workflow import Workflow, Step
+
+async def financial_research_pipeline():
+    # Step 1: gather raw data
+    data_agent = Agent(
+        name="data_collector",
+        model=OpenAIChat(id="gpt-4o-mini"),
+        tools=[BuiltinWebSearchTool()],
+    )
+
+    # Step 2: analyze the data
+    analyst = Agent(
+        name="analyst",
+        model=OpenAIChat(id="gpt-4o"),
+        instructions="Analyze financial data and identify key trends.",
+    )
+
+    # Step 3: write the report
+    reporter = Agent(
+        name="reporter",
+        model=OpenAIChat(id="gpt-4o"),
+        instructions="Write an executive summary from the analysis.",
+    )
+
+    pipeline = Workflow(steps=[
+        Step(agent=data_agent,  name="collect"),
+        Step(agent=analyst,     name="analyze"),
+        Step(agent=reporter,    name="report"),
+    ])
+
+    result = await pipeline.run("Research Tesla's Q1 2025 financials")
+    print(result.content)
+
+asyncio.run(financial_research_pipeline())</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ ACTOR-CRITIC ════════════════════ -->
+<section id="actor-critic">
+  <div class="container">
+    <div class="stage-badge badge-advanced">
+      <span data-lang="en">Stage 6 — Actor-Critic</span>
+      <span data-lang="es">Etapa 6 — Actor-Crítico</span>
+    </div>
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Actor-Critic Refinement</span>
+        <span data-lang="es">Refinamiento Actor-Crítico</span>
+      </h2>
+      <p>
+        <span data-lang="en">Make your agents self-review and improve their output through structured critique loops.</span>
+        <span data-lang="es">Haz que tus agentes se auto-revisen y mejoren su salida a través de bucles de crítica estructurados.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🎭 How It Works</span>
+        <span data-lang="es">🎭 Cómo Funciona</span>
+      </h3>
+      <p>
+        <span data-lang="en">The Actor produces a draft → Critics review in parallel → Rejections trigger revision → Loop until approved or max_iter reached. Validated by the CarePilot paper: 48.9% task accuracy vs 12.5% without critics.</span>
+        <span data-lang="es">El Actor produce un borrador → Los Críticos revisan en paralelo → Los rechazos desencadenan revisión → Bucle hasta aprobación o max_iter. Validado por el paper CarePilot: 48.9% de precisión vs 12.5% sin críticos.</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">import asyncio
+from typing import Literal
+from pydantic import BaseModel, Field
+from agentica import Agent, OpenAIChat
+from agentica.critic import SchemaCritic, AgentCritic, CritiqueStyle, refine
+
+class IntentReply(BaseModel):
+    intent: Literal["question", "command", "complaint", "smalltalk"]
+    confidence: float = Field(ge=0.0, le=1.0)
+
+async def main():
+    # Cheap actor — does the classification
+    actor = Agent(
+        name="classifier",
+        model=OpenAIChat(id="gpt-4o-mini"),
+        instructions=(
+            "Classify the user message as: question / command / complaint / smalltalk. "
+            'Output ONLY JSON: {"intent": "...", "confidence": 0.0-1.0}. No prose.'
+        ),
+    )
+
+    # Strong reviewer — semantic quality check
+    reviewer = Agent(
+        name="reviewer",
+        model=OpenAIChat(id="gpt-4o"),
+        instructions="Check if the classification is reasonable. Reply APPROVED or list issues.",
+    )
+
+    result = await refine(
+        actor,
+        task='Classify: "My phone keeps freezing, please refund me!"',
+        critics=[
+            SchemaCritic(IntentReply),                           # ✅ Zero LLM cost, schema enforcement
+            AgentCritic(reviewer, style=CritiqueStyle.STRICT),   # 🤔 Strong model semantic review
+        ],
+        max_iter=3,
+    )
+
+    print(result.final_draft)    # {"intent": "complaint", "confidence": 0.95}
+    print(f"Approved: {result.approved} | Iterations: {result.iterations}")
+
+    # Full audit trail available
+    for round_info in result.history:
+        print(f"Round {round_info.iteration}: {round_info.draft}")
+
+asyncio.run(main())</code></pre>
+      <div class="callout">
+        <strong data-lang="en">📌 When to use refine():</strong>
+        <strong data-lang="es">📌 Cuándo usar refine():</strong>
+        <span data-lang="en"> (1) Output must satisfy a programmatic schema. (2) You want heterogeneous actor + critic (cheap actor, strong critic). (3) Business red-lines that generic self-critique cannot enforce.</span>
+        <span data-lang="es"> (1) La salida debe satisfacer un esquema programático. (2) Quieres actor + crítico heterogéneo (actor barato, crítico fuerte). (3) Líneas rojas de negocio que la autocrítica genérica no puede cumplir.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ SELF-EVOLUTION ════════════════════ -->
+<section id="self-evolution">
+  <div class="container">
+    <div class="stage-badge badge-advanced">
+      <span data-lang="en">Stage 7 — Self-Evolution</span>
+      <span data-lang="es">Etapa 7 — Auto-Evolución</span>
+    </div>
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Self-Evolution — Agents That Learn</span>
+        <span data-lang="es">Auto-Evolución — Agentes que Aprenden</span>
+      </h2>
+      <p>
+        <span data-lang="en">Agentica doesn't just remember facts — it remembers <em>how to do things</em>.</span>
+        <span data-lang="es">Agentica no solo recuerda hechos — recuerda <em>cómo hacer las cosas</em>.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🧬 The Self-Evolution Pipeline</span>
+        <span data-lang="es">🧬 El Pipeline de Auto-Evolución</span>
+      </h3>
+      <ol style="color:var(--text-muted);padding-left:1.2rem;font-size:.9rem;line-height:2;">
+        <li data-lang="en"><strong style="color:var(--text)">Event Capture</strong> — tool errors, user corrections, and success sequences are all recorded (zero LLM cost for deterministic events)</li>
+        <li data-lang="en"><strong style="color:var(--text)">Experience Compilation</strong> — events become experience cards with promotion tiers (cold → warm → hot)</li>
+        <li data-lang="en"><strong style="color:var(--text)">Skill Generation</strong> — when a rule is confirmed N times, a <code>SKILL.md</code> is auto-generated</li>
+        <li data-lang="en"><strong style="color:var(--text)">Cross-session Reuse</strong> — the next fresh agent automatically discovers and injects the skill via <code>SkillTool</code></li>
+        <li data-lang="es"><strong style="color:var(--text)">Captura de Eventos</strong> — errores de herramientas, correcciones de usuarios y secuencias de éxito se registran (costo cero de LLM para eventos deterministas)</li>
+        <li data-lang="es"><strong style="color:var(--text)">Compilación de Experiencias</strong> — los eventos se convierten en tarjetas de experiencia con niveles de promoción (frío → tibio → caliente)</li>
+        <li data-lang="es"><strong style="color:var(--text)">Generación de Habilidades</strong> — cuando una regla se confirma N veces, se genera automáticamente un <code>SKILL.md</code></li>
+        <li data-lang="es"><strong style="color:var(--text)">Reutilización Entre Sesiones</strong> — el siguiente agente nuevo descubre e inyecta automáticamente la habilidad via <code>SkillTool</code></li>
+      </ol>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🔗 Enable Self-Evolution</span>
+        <span data-lang="es">🔗 Habilitar Auto-Evolución</span>
+      </h3>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, Workspace, OpenAIChat
+from agentica.agent.config import ExperienceConfig, SkillUpgradeConfig
+from agentica.hooks import (
+    ConversationArchiveHooks,
+    ExperienceCaptureHooks,
+    MemoryExtractHooks,
+    _CompositeRunHooks,
+)
+
+workspace = Workspace("./workspace", user_id="alice")
+workspace.initialize()
+
+model = OpenAIChat(id="gpt-4o-mini")
+
+hooks = _CompositeRunHooks([
+    ConversationArchiveHooks(),                # archive every conversation
+    MemoryExtractHooks(),                      # LLM extracts long-term memories
+    ExperienceCaptureHooks(
+        ExperienceConfig(
+            capture_tool_errors=True,          # deterministic — zero LLM cost
+            capture_success_patterns=True,     # deterministic — zero LLM cost
+            capture_user_corrections=True,     # uses auxiliary_model to classify
+            feedback_confidence_threshold=0.6,
+            promotion_count=3,                 # confirmed 3× → tier=hot
+            skill_upgrade=SkillUpgradeConfig(
+                mode="shadow",                 # shadow: auto-install locally
+                # mode="draft": write draft for human review
+                # mode="off": capture only, no skill generation
+                min_repeat_count=3,
+                min_tier="warm",
+                min_success_applications=1,    # set 0 for cold-start demos
+            ),
+        )
+    ),
+])
+
+agent = Agent(
+    model=model,
+    auxiliary_model=model,    # used for correction classification
+    workspace=workspace,
+)
+agent._default_run_hooks = hooks
+
+# Run normally — failures/corrections/successes accumulate in workspace
+agent.run_sync("Read the file ./data.csv and summarize it")</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">⚡ One-liner: DeepAgent</span>
+        <span data-lang="es">⚡ Una línea: DeepAgent</span>
+      </h3>
+      <p>
+        <span data-lang="en"><code>DeepAgent</code> is the batteries-included version: 40+ tools + memory + skills + MCP — everything wired in automatically:</span>
+        <span data-lang="es"><code>DeepAgent</code> es la versión con todo incluido: 40+ herramientas + memoria + habilidades + MCP — todo conectado automáticamente:</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import DeepAgent
+
+# Full power — no configuration needed
+agent = DeepAgent()
+agent.run_sync("Research the latest news about AI safety and write a report to report.md")</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ GUARDRAILS + MCP ════════════════════ -->
+<section id="features">
+  <div class="container">
+    <div class="stage-badge badge-advanced">
+      <span data-lang="en">Stage 8 — Advanced</span>
+      <span data-lang="es">Etapa 8 — Avanzado</span>
+    </div>
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Guardrails, RAG &amp; MCP</span>
+        <span data-lang="es">Guardrails, RAG y MCP</span>
+      </h2>
+      <p>
+        <span data-lang="en">Production-grade safety, knowledge retrieval, and external tool protocols.</span>
+        <span data-lang="es">Seguridad de nivel producción, recuperación de conocimiento y protocolos de herramientas externas.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🛡️ Guardrails — Input, Output &amp; Tool Level</span>
+        <span data-lang="es">🛡️ Guardrails — Nivel de Entrada, Salida y Herramienta</span>
+      </h3>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, OpenAIChat
+from agentica.guardrails import InputGuardrail, OutputGuardrail
+
+def block_pii(text: str) -> str:
+    """Strip phone numbers and emails before they reach the LLM."""
+    import re
+    text = re.sub(r'\b\d{3}[-.]?\d{3}[-.]?\d{4}\b', '[PHONE]', text)
+    text = re.sub(r'\S+@\S+\.\S+', '[EMAIL]', text)
+    return text
+
+def check_toxicity(text: str) -> str:
+    """Block toxic output — replace with a safe fallback."""
+    bad_words = ["hate", "violence"]  # simplified example
+    if any(w in text.lower() for w in bad_words):
+        return "I can't help with that request."
+    return text
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o-mini"),
+    input_guardrails=[InputGuardrail(fn=block_pii)],
+    output_guardrails=[OutputGuardrail(fn=check_toxicity)],
+)</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🔌 MCP — Model Context Protocol</span>
+        <span data-lang="es">🔌 MCP — Protocolo de Contexto del Modelo</span>
+      </h3>
+      <p>
+        <span data-lang="en">Connect your agent to any MCP-compatible server (databases, APIs, custom tools) via a simple config file:</span>
+        <span data-lang="es">Conecta tu agente a cualquier servidor compatible con MCP (bases de datos, APIs, herramientas personalizadas) mediante un archivo de configuración simple:</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash"># mcp_config.json — place in your working directory
+# DeepAgent auto-discovers this file on startup</code></pre>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">import json
+
+# mcp_config.json content:
+config = {
+    "mcpServers": {
+        "filesystem": {
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"],
+            "transport": "stdio"
+        },
+        "postgres": {
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-postgres"],
+            "env": {"DATABASE_URL": "postgresql://localhost/mydb"},
+            "transport": "stdio"
+        }
+    }
+}
+# Save to mcp_config.json — DeepAgent will auto-load it
+
+from agentica import DeepAgent
+agent = DeepAgent()  # automatically discovers mcp_config.json
+agent.run_sync("List all tables in the database and describe the users table")</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">📚 RAG — Retrieval Augmented Generation</span>
+        <span data-lang="es">📚 RAG — Generación Aumentada por Recuperación</span>
+      </h3>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, OpenAIChat
+from agentica.knowledge import PDFKnowledgeBase, HybridRetrieval
+
+# Build a knowledge base from PDFs
+kb = PDFKnowledgeBase(
+    path="./documents/",
+    retrieval=HybridRetrieval(top_k=5),  # BM25 + vector hybrid search
+)
+kb.load()
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o-mini"),
+    knowledge_base=kb,
+    add_references_to_prompt=True,  # inject retrieved chunks
+)
+
+agent.run_sync("Summarize the key findings about climate change from the documents")</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ CLI + GATEWAY ════════════════════ -->
+<section id="deployment">
+  <div class="container">
+    <div class="stage-badge badge-hero">
+      <span data-lang="en">Stage 9 — Hero</span>
+      <span data-lang="es">Etapa 9 — Héroe</span>
+    </div>
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">CLI, Web UI &amp; Production</span>
+        <span data-lang="es">CLI, Web UI y Producción</span>
+      </h2>
+      <p>
+        <span data-lang="en">Deploy your agents for real users — CLI, web interface, messaging platforms.</span>
+        <span data-lang="es">Despliega tus agentes para usuarios reales — CLI, interfaz web, plataformas de mensajería.</span>
+      </p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">💻 CLI — Interactive Terminal Agent</span>
+        <span data-lang="es">💻 CLI — Agente Terminal Interactivo</span>
+      </h3>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash"># Launch interactive CLI with ZhipuAI (free tier available)
+agentica --model_provider zhipuai --model_name glm-4.7-flash
+
+# With OpenAI
+agentica --model_provider openai --model_name gpt-4o-mini
+
+# Install external skill packs from GitHub
+agentica skills install https://github.com/obra/superpowers
+
+# Inside the CLI session:
+# > /skills list          — list installed skills
+# > /skills reload        — reload skill files
+# > /help                 — show all commands</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🌐 Gateway — Web UI + API</span>
+        <span data-lang="es">🌐 Gateway — Web UI + API</span>
+      </h3>
+      <p>
+        <span data-lang="en">Launch a full web interface with WebSocket streaming, REST API, and cron scheduler:</span>
+        <span data-lang="es">Lanza una interfaz web completa con streaming WebSocket, API REST y programador cron:</span>
+      </p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash"># Install gateway extras
+pip install -U "agentica[gateway]"
+
+# Configure and launch
+export AGENTICA_MODEL_PROVIDER=openai
+export AGENTICA_MODEL_NAME=gpt-4o-mini
+export GATEWAY_TOKEN=change-me-in-production
+
+agentica-gateway
+# Opens at http://127.0.0.1:8789/chat</code></pre>
+      <div class="callout success">
+        <strong data-lang="en">✅ Supports:</strong>
+        <strong data-lang="es">✅ Soporta:</strong>
+        <span data-lang="en"> Web UI, REST API, WebSocket, cron scheduler, Telegram, Discord, Slack, Feishu (Lark), WeCom.</span>
+        <span data-lang="es"> Web UI, API REST, WebSocket, programador cron, Telegram, Discord, Slack, Feishu (Lark), WeCom.</span>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">📦 Messaging Integrations</span>
+        <span data-lang="es">📦 Integraciones de Mensajería</span>
+      </h3>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-bash"># Telegram bot
+pip install -U "agentica[telegram]"
+
+# Discord bot
+pip install -U "agentica[discord]"
+
+# Slack app
+pip install -U "agentica[slack]"</code></pre>
+    </div>
+
+    <div class="lesson-card">
+      <h3>
+        <span data-lang="en">🔭 Observability — Langfuse + Token Tracking</span>
+        <span data-lang="es">🔭 Observabilidad — Langfuse + Seguimiento de Tokens</span>
+      </h3>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code class="language-python">from agentica import Agent, OpenAIChat, RunConfig
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o-mini"),
+    run_config=RunConfig(
+        max_tokens=4096,     # token budget
+        cost_limit=0.10,     # stop if cost > $0.10
+    ),
+)
+
+result = agent.run_sync("Write a detailed essay about AI")
+print(f"Tokens used: {result.usage.total_tokens}")
+print(f"Estimated cost: ${result.usage.total_cost:.4f}")</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FEATURE OVERVIEW ════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Complete Feature Map</span>
+        <span data-lang="es">Mapa Completo de Funcionalidades</span>
+      </h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🔄</div>
+        <h4 data-lang="en">Agentic Loop</h4>
+        <h4 data-lang="es">Bucle Agéntico</h4>
+        <p data-lang="en">LLM ↔ tool loop with infinite-loop detection, cost budgeting, compression, and retries.</p>
+        <p data-lang="es">Bucle LLM ↔ herramienta con detección de bucles infinitos, presupuesto de costos, compresión y reintentos.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🧠</div>
+        <h4 data-lang="en">20+ Models</h4>
+        <h4 data-lang="es">20+ Modelos</h4>
+        <p data-lang="en">OpenAI, DeepSeek, Claude, ZhipuAI, Qwen, Moonshot, Ollama, LiteLLM and more.</p>
+        <p data-lang="es">OpenAI, DeepSeek, Claude, ZhipuAI, Qwen, Moonshot, Ollama, LiteLLM y más.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🛠️</div>
+        <h4 data-lang="en">40+ Built-in Tools</h4>
+        <h4 data-lang="es">40+ Herramientas</h4>
+        <p data-lang="en">Search, code execution, file ops, browser, OCR, image generation, and more.</p>
+        <p data-lang="es">Búsqueda, ejecución de código, archivos, navegador, OCR, generación de imágenes y más.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🤝</div>
+        <h4 data-lang="en">Multi-Agent</h4>
+        <h4 data-lang="es">Multi-Agente</h4>
+        <p data-lang="en">Agent.as_tool(), Swarm (parallel), Workflow (deterministic) orchestration patterns.</p>
+        <p data-lang="es">Patrones de orquestación: Agent.as_tool(), Swarm (paralelo), Workflow (determinista).</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">💾</div>
+        <h4 data-lang="en">Persistent Memory</h4>
+        <h4 data-lang="es">Memoria Persistente</h4>
+        <p data-lang="en">Index/content separation, relevance recall, four memory types, cross-session sync.</p>
+        <p data-lang="es">Separación índice/contenido, recuperación por relevancia, cuatro tipos de memoria, sincronización entre sesiones.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🧬</div>
+        <h4 data-lang="en">Self-Evolution</h4>
+        <h4 data-lang="es">Auto-Evolución</h4>
+        <p data-lang="en">Experience cards → auto-generated SKILL.md → cross-session skill reuse.</p>
+        <p data-lang="es">Tarjetas de experiencia → SKILL.md auto-generado → reutilización de habilidades entre sesiones.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🎭</div>
+        <h4 data-lang="en">Actor-Critic</h4>
+        <h4 data-lang="es">Actor-Crítico</h4>
+        <p data-lang="en">Parallel multi-critic review, SchemaCritic (zero-cost), AgentCritic, audit trail.</p>
+        <p data-lang="es">Revisión multi-crítico en paralelo, SchemaCritic (costo cero), AgentCritic, rastro de auditoría.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🛡️</div>
+        <h4 data-lang="en">Guardrails</h4>
+        <h4 data-lang="es">Guardrails</h4>
+        <p data-lang="en">Input, output, and tool-level guardrails with streaming real-time detection.</p>
+        <p data-lang="es">Guardrails a nivel de entrada, salida y herramienta con detección en tiempo real en streaming.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📚</div>
+        <h4 data-lang="en">RAG</h4>
+        <h4 data-lang="es">RAG</h4>
+        <p data-lang="en">PDF Q&A, hybrid retrieval, Rerank, LangChain and LlamaIndex integration.</p>
+        <p data-lang="es">PDF Q&A, recuperación híbrida, Rerank, integración con LangChain y LlamaIndex.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔌</div>
+        <h4 data-lang="en">MCP / ACP</h4>
+        <h4 data-lang="es">MCP / ACP</h4>
+        <p data-lang="en">Model Context Protocol and Agent Communication Protocol — stdio, SSE, HTTP.</p>
+        <p data-lang="es">Protocolo de Contexto del Modelo y Protocolo de Comunicación de Agentes — stdio, SSE, HTTP.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">⚡</div>
+        <h4 data-lang="en">Async-First</h4>
+        <h4 data-lang="es">Async Primero</h4>
+        <p data-lang="en">Native async API with asyncio.gather() for parallel tool execution. Sync adapter included.</p>
+        <p data-lang="es">API async nativa con asyncio.gather() para ejecución paralela de herramientas. Adaptador síncrono incluido.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🌐</div>
+        <h4 data-lang="en">Gateway</h4>
+        <h4 data-lang="es">Gateway</h4>
+        <p data-lang="en">Web UI, REST API, WebSocket, cron, Telegram, Discord, Slack, Feishu, WeCom.</p>
+        <p data-lang="es">Web UI, API REST, WebSocket, cron, Telegram, Discord, Slack, Feishu, WeCom.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LEARNING ROADMAP ════════════════════ -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Your Zero to Hero Roadmap</span>
+        <span data-lang="es">Tu Hoja de Ruta de Cero a Héroe</span>
+      </h2>
+      <p>
+        <span data-lang="en">Follow this path to go from complete beginner to production-grade agent builder.</span>
+        <span data-lang="es">Sigue este camino para ir de principiante completo a constructor de agentes en nivel de producción.</span>
+      </p>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--badge-zero)"></div>
+        <span class="stage-badge badge-zero" style="font-size:.65rem;">Zero</span>
+        <h4 data-lang="en">Understand AI Agents</h4>
+        <h4 data-lang="es">Entender los Agentes de IA</h4>
+        <p data-lang="en">What are agents, how they differ from chatbots, and why Agentica exists.</p>
+        <p data-lang="es">Qué son los agentes, cómo difieren de los chatbots y por qué existe Agentica.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--badge-beginner)"></div>
+        <span class="stage-badge badge-beginner" style="font-size:.65rem;">Beginner</span>
+        <h4 data-lang="en">Install &amp; run Hello World</h4>
+        <h4 data-lang="es">Instalar y ejecutar Hola Mundo</h4>
+        <p data-lang="en"><code>pip install agentica</code>, set an API key, run your first agent.</p>
+        <p data-lang="es"><code>pip install agentica</code>, configura una clave de API, ejecuta tu primer agente.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--badge-beginner)"></div>
+        <span class="stage-badge badge-beginner" style="font-size:.65rem;">Beginner</span>
+        <h4 data-lang="en">Multi-turn + Structured output</h4>
+        <h4 data-lang="es">Multi-turno + Salida estructurada</h4>
+        <p data-lang="en">Conversations with history, Pydantic response models, streaming.</p>
+        <p data-lang="es">Conversaciones con historial, modelos de respuesta Pydantic, streaming.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--badge-intermediate)"></div>
+        <span class="stage-badge badge-intermediate" style="font-size:.65rem;">Intermediate</span>
+        <h4 data-lang="en">Add tools — built-in &amp; custom</h4>
+        <h4 data-lang="es">Agregar herramientas — integradas y personalizadas</h4>
+        <p data-lang="en">Web search, file ops, code execution. Build custom tools with <code>@tool</code>.</p>
+        <p data-lang="es">Búsqueda web, operaciones de archivos, ejecución de código. Crea herramientas personalizadas con <code>@tool</code>.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--badge-intermediate)"></div>
+        <span class="stage-badge badge-intermediate" style="font-size:.65rem;">Intermediate</span>
+        <h4 data-lang="en">Persistent memory</h4>
+        <h4 data-lang="es">Memoria persistente</h4>
+        <p data-lang="en">Workspace memory, cross-session recall, token optimization.</p>
+        <p data-lang="es">Memoria de workspace, recuperación entre sesiones, optimización de tokens.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--badge-intermediate)"></div>
+        <span class="stage-badge badge-intermediate" style="font-size:.65rem;">Intermediate</span>
+        <h4 data-lang="en">Multi-agent patterns</h4>
+        <h4 data-lang="es">Patrones multi-agente</h4>
+        <p data-lang="en">Agent.as_tool(), Swarm for parallel work, Workflow for deterministic pipelines.</p>
+        <p data-lang="es">Agent.as_tool(), Swarm para trabajo paralelo, Workflow para pipelines deterministas.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--badge-advanced)"></div>
+        <span class="stage-badge badge-advanced" style="font-size:.65rem;">Advanced</span>
+        <h4 data-lang="en">Actor-Critic refinement</h4>
+        <h4 data-lang="es">Refinamiento Actor-Crítico</h4>
+        <p data-lang="en">SchemaCritic, AgentCritic, audit trails, when to use <code>refine()</code>.</p>
+        <p data-lang="es">SchemaCritic, AgentCritic, rastros de auditoría, cuándo usar <code>refine()</code>.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--badge-advanced)"></div>
+        <span class="stage-badge badge-advanced" style="font-size:.65rem;">Advanced</span>
+        <h4 data-lang="en">Self-evolution &amp; skill system</h4>
+        <h4 data-lang="es">Auto-evolución y sistema de habilidades</h4>
+        <p data-lang="en">Experience capture, experience cards, automatic SKILL.md generation.</p>
+        <p data-lang="es">Captura de experiencias, tarjetas de experiencia, generación automática de SKILL.md.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--badge-advanced)"></div>
+        <span class="stage-badge badge-advanced" style="font-size:.65rem;">Advanced</span>
+        <h4 data-lang="en">Guardrails, RAG &amp; MCP</h4>
+        <h4 data-lang="es">Guardrails, RAG y MCP</h4>
+        <p data-lang="en">Safety layers, knowledge bases, and connecting external tool servers.</p>
+        <p data-lang="es">Capas de seguridad, bases de conocimiento y conexión a servidores de herramientas externos.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot" style="background:var(--badge-hero)"></div>
+        <span class="stage-badge badge-hero" style="font-size:.65rem;">Hero</span>
+        <h4 data-lang="en">Production deployment</h4>
+        <h4 data-lang="es">Despliegue en producción</h4>
+        <p data-lang="en">CLI, Gateway (Web UI + API), messaging integrations, observability, cost control.</p>
+        <p data-lang="es">CLI, Gateway (Web UI + API), integraciones de mensajería, observabilidad, control de costos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ RESOURCES ════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <h2>
+        <span data-lang="en">Resources &amp; Community</span>
+        <span data-lang="es">Recursos y Comunidad</span>
+      </h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">📖</div>
+        <h4 data-lang="en"><a href="https://shibing624.github.io/agentica" style="color:var(--primary)" target="_blank" rel="noopener">Official Docs</a></h4>
+        <h4 data-lang="es"><a href="https://shibing624.github.io/agentica" style="color:var(--primary)" target="_blank" rel="noopener">Documentación Oficial</a></h4>
+        <p data-lang="en">Full API reference and guides at shibing624.github.io/agentica</p>
+        <p data-lang="es">Referencia completa de API y guías en shibing624.github.io/agentica</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">💻</div>
+        <h4 data-lang="en"><a href="https://github.com/shibing624/agentica" style="color:var(--primary)" target="_blank" rel="noopener">GitHub Repository</a></h4>
+        <h4 data-lang="es"><a href="https://github.com/shibing624/agentica" style="color:var(--primary)" target="_blank" rel="noopener">Repositorio GitHub</a></h4>
+        <p data-lang="en">Source code, issues, PRs — contribute and star the project!</p>
+        <p data-lang="es">Código fuente, issues, PRs — ¡contribuye y dale estrella al proyecto!</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📦</div>
+        <h4 data-lang="en"><a href="https://github.com/shibing624/agentica/tree/main/examples" style="color:var(--primary)" target="_blank" rel="noopener">Examples Directory</a></h4>
+        <h4 data-lang="es"><a href="https://github.com/shibing624/agentica/tree/main/examples" style="color:var(--primary)" target="_blank" rel="noopener">Directorio de Ejemplos</a></h4>
+        <p data-lang="en">40+ working examples: RAG, multi-agent, workflows, MCP, observability.</p>
+        <p data-lang="es">40+ ejemplos funcionales: RAG, multi-agente, workflows, MCP, observabilidad.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🐛</div>
+        <h4 data-lang="en"><a href="https://github.com/shibing624/agentica/issues" style="color:var(--primary)" target="_blank" rel="noopener">GitHub Issues</a></h4>
+        <h4 data-lang="es"><a href="https://github.com/shibing624/agentica/issues" style="color:var(--primary)" target="_blank" rel="noopener">GitHub Issues</a></h4>
+        <p data-lang="en">Report bugs, request features, ask questions.</p>
+        <p data-lang="es">Reporta bugs, solicita funciones, haz preguntas.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📦</div>
+        <h4 data-lang="en"><a href="https://pypi.org/project/agentica/" style="color:var(--primary)" target="_blank" rel="noopener">PyPI Package</a></h4>
+        <h4 data-lang="es"><a href="https://pypi.org/project/agentica/" style="color:var(--primary)" target="_blank" rel="noopener">Paquete PyPI</a></h4>
+        <p data-lang="en">pip install agentica — latest v1.4.5</p>
+        <p data-lang="es">pip install agentica — última versión v1.4.5</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🎓</div>
+        <h4 data-lang="en"><a href="https://arxiv.org/abs/2603.24157" style="color:var(--primary)" target="_blank" rel="noopener">CarePilot Paper</a></h4>
+        <h4 data-lang="es"><a href="https://arxiv.org/abs/2603.24157" style="color:var(--primary)" target="_blank" rel="noopener">Paper CarePilot</a></h4>
+        <p data-lang="en">The research paper validating the Actor-Critic approach used in Agentica.</p>
+        <p data-lang="es">El paper de investigación que valida el enfoque Actor-Crítico usado en Agentica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer>
+  <p>
+    <span data-lang="en">Built with ❤️ for the Agentica community. Content sourced from <a href="https://github.com/shibing624/agentica" target="_blank" rel="noopener">shibing624/agentica</a> (Apache 2.0).</span>
+    <span data-lang="es">Construido con ❤️ para la comunidad de Agentica. Contenido obtenido de <a href="https://github.com/shibing624/agentica" target="_blank" rel="noopener">shibing624/agentica</a> (Apache 2.0).</span>
+  </p>
+  <p style="margin-top:.5rem;">
+    <a href="https://github.com/shibing624/agentica" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://pypi.org/project/agentica/" target="_blank" rel="noopener">PyPI</a> ·
+    <a href="https://shibing624.github.io/agentica" target="_blank" rel="noopener">Docs</a>
+  </p>
+</footer>
+
+<script>
+  // ─── SYNTAX HIGHLIGHTING ───
+  hljs.highlightAll();
+
+  // ─── LANGUAGE TOGGLE ───
+  function setLang(lang) {
+    document.body.classList.remove('en', 'es');
+    document.body.classList.add(lang);
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.documentElement.lang = lang;
+    localStorage.setItem('lang', lang);
+  }
+
+  // Restore saved language preference
+  const savedLang = localStorage.getItem('lang') || 'en';
+  setLang(savedLang);
+
+  // ─── TABS ───
+  function switchTab(group, name) {
+    // Hide all panels in this group
+    document.querySelectorAll(`[id^="tab-${group}-"]`).forEach(p => p.hidden = true);
+    // Remove active from all buttons
+    document.querySelectorAll(`#tabs-${group} .tab-btn`).forEach(b => b.classList.remove('active'));
+    // Show selected panel
+    const panel = document.getElementById(`tab-${group}-${name}`);
+    if (panel) panel.hidden = false;
+    // Mark button active
+    const btns = document.querySelectorAll(`#tabs-${group} .tab-btn`);
+    btns.forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(`'${name}'`)) {
+        b.classList.add('active');
+      }
+    });
+  }
+
+  // ─── COPY BUTTONS ───
+  function copyCode(btn) {
+    const pre = btn.parentElement;
+    const code = pre.querySelector('code');
+    navigator.clipboard.writeText(code.innerText).then(() => {
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
